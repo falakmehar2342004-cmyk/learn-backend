@@ -1,5 +1,4 @@
 {
-
   "services": {
     "backend": {
       "root": "backend",
@@ -18,10 +17,16 @@
       }
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api|assets|.*\\..*).*)",
       "destination": {
         "service": "frontend",
         "path": "/index.html"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
       }
     }
   ]
