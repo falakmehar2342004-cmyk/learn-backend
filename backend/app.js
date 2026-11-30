@@ -1,18 +1,9 @@
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
-const connectDB = require("./config/db");
-// Har request se pehle DB connect karein
-app.use(async (req, res, next) => {
-  try {
-    await connectDB();
-    next();
-  } catch (error) {
-    res.status(500).json({ message: "Database connection failed", error: error.message });
-  }
-});
 require("dotenv").config();
 
+const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const jobRoutes = require("./routes/jobRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
@@ -21,13 +12,24 @@ const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
 
+// Localhost aur Vercel dono origins ko allow karein
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: true,
   credentials: true,
 }));
 
 app.use(express.json());
 app.use(cookieParser());
+
+// Har request se pehle DB connect karein (app banne ke baad)
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    res.status(500).json({ message: "Database connection failed", error: error.message });
+  }
+});
 
 // Routes
 app.use("/api/auth", authRoutes);
